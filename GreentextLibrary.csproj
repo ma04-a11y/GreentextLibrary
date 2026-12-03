@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>GreentextLibrary</AssemblyName>
+    <RootNamespace>GreentextLibrary</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Greentext Library</Product>
+    <Version>1.0.0</Version>
+    <!-- Build outputs that live inside the project folder -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish\**;standalone\**;installer\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
+
+</Project>

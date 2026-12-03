@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+publish/
+standalone/
+installer/build/
+installer/Output/
+
+# Editor and OS clutter
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini

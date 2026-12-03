@@ -1,0 +1,65 @@
+<Window x:Class="GreentextLibrary.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Greentext" Width="1040" Height="680" MinWidth="560" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource PageBg}" Foreground="{DynamicResource TextFg}"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+  <DockPanel Margin="12">
+    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="18"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="230"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="8"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <TextBlock Text="Title" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource MutedFg}"/>
+      <TextBox x:Name="TitleBox" Grid.Column="1" Grid.ColumnSpan="5" FontSize="14"/>
+
+      <TextBlock Grid.Row="2" Text="Author" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource MutedFg}"/>
+      <Grid Grid.Row="2" Grid.Column="1">
+        <TextBox x:Name="AuthorBox" TextChanged="Meta_TextChanged" ToolTip="Name shown on the post. Leave blank for Anonymous."/>
+        <TextBlock x:Name="AuthorPlaceholder" Text="Anonymous" IsHitTestVisible="False"
+                   Foreground="{DynamicResource MutedFg}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+      </Grid>
+
+      <TextBlock Grid.Row="2" Grid.Column="3" Text="Date" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource MutedFg}"/>
+      <TextBox x:Name="DateBox" Grid.Row="2" Grid.Column="4" TextChanged="Meta_TextChanged"
+               ToolTip="For example 12/01/26(Tue)23:42:44 or 2026-12-01 23:42"/>
+      <Button Grid.Row="2" Grid.Column="5" Content="Now" Margin="6,0,0,0" Click="Now_Click" ToolTip="Set the date to right now"/>
+    </Grid>
+
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Content="Save" MinWidth="86" Click="Save_Click" ToolTip="Ctrl+S"/>
+        <Button Content="Cancel" MinWidth="86" IsCancel="True" Margin="0"/>
+      </StackPanel>
+      <TextBlock x:Name="PostCountText" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,14,0"
+                 Foreground="{DynamicResource MutedFg}"/>
+      <TextBlock x:Name="HintText" VerticalAlignment="Center" Foreground="{DynamicResource MutedFg}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="10"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <TextBox x:Name="BodyBox" AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+               VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+               FontFamily="Consolas" FontSize="13" Padding="8,6" TextChanged="BodyBox_TextChanged"/>
+      <Border Grid.Column="2" BorderBrush="{DynamicResource ControlBorder}" BorderThickness="1" CornerRadius="3">
+        <FlowDocumentScrollViewer x:Name="Preview" IsToolBarVisible="False" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False"/>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>
